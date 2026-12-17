@@ -66,7 +66,7 @@ class CommvaultPlugin extends Plugin {
                 password:backupProvider.credentialData?.password ?: backupProvider.password,
                 basePath:apiBasePath
         ]
-        def cached = authTokenCache[backupProvider.id]
+        def cached = backupProvider.id ? authTokenCache[backupProvider.id] : null
         if(cached && (System.currentTimeMillis() - cached.fetchedAt) < TOKEN_TTL_MS) {
             rtn.token = cached.token
         }
